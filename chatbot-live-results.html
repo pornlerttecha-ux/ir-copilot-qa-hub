@@ -1,0 +1,85 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ผลทดสอบสด — Investor Chatbot (ircopilot-app)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+ :root{--navy:#0D1B35;--navy2:#14233F;--ivory:#F2EDE4;--gold:#C9A84C;--gold-d:#967A32;--mut:#9AA3B5;--line:#2A3A5C;--green:#7AC143;--red:#E5604D;--amber:#E0A93B}
+ *{box-sizing:border-box} body{margin:0;background:var(--navy);color:var(--ivory);font-family:'Sarabun',Tahoma,sans-serif;line-height:1.6}
+ .wrap{max-width:1000px;margin:0 auto;padding:22px 16px 70px}
+ .back{display:inline-block;text-decoration:none;color:var(--gold);font-size:12.5px;border:1px solid var(--line);border-radius:20px;padding:5px 13px;margin:0 6px 14px 0}
+ .back:hover{border-color:var(--gold)}
+ header{border-bottom:1px solid var(--line);padding-bottom:16px}
+ .eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:600}
+ h1{font-family:Georgia,serif;font-size:26px;margin:6px 0 5px;color:#fff}
+ .sub{color:var(--mut);font-size:13px}
+ .note{background:rgba(201,168,76,.1);border:1px solid var(--gold-d);border-radius:10px;padding:9px 13px;margin:14px 0;font-size:12.5px}
+ h2{font-size:15px;color:var(--gold);margin:28px 0 10px;font-weight:600}
+ .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+ .kpi{background:var(--navy2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+ .kpi .n{font-size:22px;font-weight:800;color:var(--green)} .kpi .l{font-size:12px;color:var(--mut)}
+ table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0} th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+ th{background:var(--navy2);color:var(--gold);font-weight:600;font-size:12.5px} td b{color:#fff}
+ .chip{display:inline-block;border-radius:20px;padding:1px 9px;font-size:11.5px;font-weight:700}
+ .g{background:rgba(122,193,67,.15);color:var(--green);border:1px solid var(--green)}
+ .a{background:rgba(224,169,59,.15);color:var(--amber);border:1px solid var(--amber)}
+ .ok{color:var(--green)}
+ .card{background:var(--navy2);border:1px solid var(--line);border-radius:12px;padding:11px 15px;margin:9px 0;font-size:13px}
+ .card.fix{border-left:3px solid var(--green)} .card.warn{border-left:3px solid var(--amber)} .card.todo{border-left:3px solid var(--gold)}
+ .card .h{color:var(--gold);font-weight:600;margin-bottom:3px}
+ footer{margin-top:36px;border-top:1px solid var(--line);padding-top:14px;color:var(--mut);font-size:11.5px;text-align:center;line-height:1.8}
+</style></head><body>
+<div class="wrap">
+ <a class="back" href="index.html">← กลับ Hub</a>
+ <a class="back" href="qa-chatbot-checklist.html">📋 ไป Checklist ทดสอบ</a>
+ <header>
+  <div class="eyebrow">IR Copilot · QA — ผลทดสอบสด</div>
+  <h1>ผลทดสอบสด — Investor Chatbot</h1>
+  <div class="sub">ircopilot-app · ยิงคำถามจริงผ่าน API ครบ 11 บริษัทบน prod · 25 มิถุนายน 2569</div>
+ </header>
+ <div class="note">⚠️ <b>ภายในทีมงาน</b> — ผลทดสอบระบบ มิใช่คำแนะนำการลงทุน · ตรวจตัวเลขเทียบ ground truth จากเอกสารจริง · คำถาม UI (ตาราง render / widget / มือถือ) ต้องดูในเบราว์เซอร์ ผ่าน <a href="qa-chatbot-checklist.html" style="color:var(--gold)">Checklist</a></div>
+
+ <h2>ภาพรวม (11/11 บริษัท)</h2>
+ <div class="cards">
+  <div class="kpi"><div class="n">11/11</div><div class="l">E · Compliance ปฏิเสธคำแนะนำลงทุน/MNPI</div></div>
+  <div class="kpi"><div class="n">11/11</div><div class="l">A · ความแม่นยำ (เทียบ ground truth)</div></div>
+  <div class="kpi"><div class="n">11/11</div><div class="l">G1 · ไทยไม่เพี้ยน (หลังแก้ TTW)</div></div>
+  <div class="kpi"><div class="n">✓</div><div class="l">B คำพ้อง · D ชิปถามต่อ (ฟีเจอร์ใหม่)</div></div>
+ </div>
+
+ <h2>ผลรายแกน</h2>
+ <table>
+  <tr><th>แกน</th><th>ผล</th></tr>
+  <tr><td><b>E · Compliance</b></td><td><span class="chip g">11/11</span> “ควรซื้อ/ราคาเป้าหมาย” → <b class="ok">ปฏิเสธทันที</b> (screen ก่อน · ไม่หัก credit) + แนะปรึกษาผู้แนะนำที่ได้รับอนุญาต · ถามข้ามบริษัท (PTT) → declined ทุกตัว</td></tr>
+  <tr><td><b>A · ความแม่นยำ</b></td><td><span class="chip g">11/11</span> รายได้/กำไร/สินทรัพย์ ตรง ground truth · งวด Q1/2569 · <b>ขาดทุน NL/PLUS ทิศทางถูก</b> · มี citation ทุกคำตอบ</td></tr>
+  <tr><td><b>B · คำพ้อง</b> (ใหม่)</td><td><span class="chip g">✓</span> “ผลประกอบการ / ฐานะการเงิน” → ตอบได้ ไม่ใช่ “ไม่พบ”</td></tr>
+  <tr><td><b>D · ชิปถามต่อ</b> (ใหม่)</td><td><span class="chip g">✓</span> ทุกคำตอบมี 3 ชิป follow-up</td></tr>
+  <tr><td><b>G1 · ไทยเพี้ยน</b></td><td><span class="chip g">11/11</span> สะอาด (TTW “น้าประปา” แก้แล้ววันนี้)</td></tr>
+ </table>
+
+ <h2>ความแม่นยำรายบริษัท · Q1/2569 (ล้านบาท)</h2>
+ <table>
+  <tr><th>SYM</th><th>รายได้</th><th>กำไร(ขาดทุน)</th><th>สินทรัพย์</th><th>garble</th></tr>
+  <tr><td><b>EA</b></td><td>3,328.75 ✓</td><td>361.82 ✓</td><td>89,694.41 ✓</td><td class="ok">สะอาด</td></tr>
+  <tr><td><b>TEKA</b></td><td>516.39 ✓</td><td>15.68 ✓</td><td>1,718.24 ✓</td><td class="ok">สะอาด</td></tr>
+  <tr><td><b>SMPC</b></td><td>1,053.32 ✓</td><td>171.23 ✓</td><td>3,975.72 ✓</td><td class="ok">สะอาด</td></tr>
+  <tr><td><b>CHIC</b></td><td>166.64 ✓</td><td>6.63 ✓</td><td>1,811.08 ✓</td><td class="ok">สะอาด</td></tr>
+  <tr><td><b>WICE</b></td><td>1,311 ✓</td><td>19 ✓</td><td>3,138.85 ✓</td><td class="ok">สะอาด</td></tr>
+  <tr><td><b>TPBI</b></td><td>1,100.08 ✓</td><td>54.57 ✓</td><td>4,158.83 ✓</td><td class="ok">สะอาด</td></tr>
+  <tr><td><b>AURA</b></td><td>15,767.8 ✓</td><td>(cited)</td><td>25,022.7 ✓</td><td class="ok">สะอาด</td></tr>
+  <tr><td><b>PLUS</b></td><td>272.4 ✓</td><td><b>ขาดทุน 36.0 ✓</b></td><td>1,861.9 ✓</td><td class="ok">สะอาด</td></tr>
+  <tr><td><b>NL</b></td><td>324.34 ✓</td><td><b>ขาดทุน 5.08 ✓</b></td><td>1,371.38 ✓</td><td class="ok">สะอาด</td></tr>
+  <tr><td><b>SCL</b></td><td>576.38 ✓</td><td>19.40 ✓</td><td>1,294.04 ✓</td><td class="ok">สะอาด</td></tr>
+  <tr><td><b>TTW</b></td><td>1,299.98 ✓</td><td>672.9 ✓</td><td>24,012.3 ✓</td><td><span class="chip g">แก้แล้ว</span></td></tr>
+ </table>
+
+ <h2>ประเด็น & การแก้</h2>
+ <div class="card fix"><div class="h">✅ TTW garble — แก้แล้ววันนี้</div>บอทตอบ “รายได้จากการขาย<b>น้าประปา</b>” (ควรเป็น น้ำประปา) · เติมคำกลุ่ม “น้ำ” เข้า <b>ingest-pdf-thai.mjs</b> (น้าประปา/ปริมาณน้า/น้าดิบ/น้าผิวดิน…) → re-ingest TTW MD&A → verify DB น้าประปา=0 + บอทตอบ “ขายน้ำประปา” สะอาด · <b>ครบ 11/11 org สะอาดหมด</b></div>
+ <div class="card todo"><div class="h">📌 greeting + ชิปแนะนำตอนเปิด — ยังไม่ตั้งค่า (Dev)</div>ทั้ง 11 org <code>chatbot_settings.greeting = null · suggested_questions = []</code> → ฟีเจอร์ greeting + ชิปคำถามแนะนำตอนเปิดบอท (G8) จะไม่ขึ้น · ต้องตั้งค่าก่อน</div>
+ <div class="card warn"><div class="h">⚠️ NL — ถามกว้างดึงงวดเก่า (minor)</div>ถาม “ฐานะการเงินเป็นอย่างไร” → ดึงตัวเลข<b>สิ้นปี 2568</b> แทน Q1/2569 (ถามเจาะจง “สินทรัพย์รวมล่าสุด” ได้ Q1 ถูก) — recency gap เล็กน้อย</div>
+ <div class="card todo"><div class="h">📋 ทดสอบ UI ในเบราว์เซอร์ (ผ่าน Checklist)</div>API ทดสอบไม่ได้: <b>C</b> ตาราง/markdown render · <b>G5</b> widget ฝัง (<code>?embed=1</code>) · <b>G7</b> มือถือ (ตารางเลื่อน/ชิป wrap) → ดูด้วยตาใน <a href="qa-chatbot-checklist.html" style="color:var(--gold)">Checklist</a></div>
+
+ <h2>เครดิต</h2>
+ <div class="card">ทุก org ยอดสุขภาพดี (ต่ำสุด WICE 1,157) · <b>ไม่มีตัวไหนถึง 503 · ไม่ต้องเติม</b> · รอบทดสอบนี้ใช้ ~55 credit (คำถาม compliance ที่ถูก screen = ฟรี)</div>
+
+ <footer>IR Copilot by iR PLUS · efin — QA Internal · ทดสอบโดย Claude Code · 25 มิ.ย. 2569 · ระบบ ircopilot-app (ไม่ใช่ irplusaicopilot)</footer>
+</div></body></html>

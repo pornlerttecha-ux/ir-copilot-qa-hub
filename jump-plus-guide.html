@@ -1,0 +1,191 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คู่มือใช้งาน — JUMP+ Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+ :root{--navy:#0D1B35;--navy2:#14233F;--ivory:#F2EDE4;--gold:#C9A84C;--gold-d:#967A32;--mut:#9AA3B5;--line:#2A3A5C;--green:#7AC143;--red:#E2604B;--amber:#E0A22B}
+ *{box-sizing:border-box} body{margin:0;background:var(--navy);color:var(--ivory);font-family:'Sarabun',Tahoma,sans-serif;line-height:1.65}
+ .wrap{max-width:920px;margin:0 auto;padding:30px 18px 70px}
+ header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:8px}
+ .eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:600}
+ h1{font-family:Georgia,serif;font-size:30px;margin:6px 0 6px;color:#fff}
+ .sub{color:var(--mut);font-size:14px}
+ a.back{color:var(--gold);text-decoration:none;font-size:13px}
+ .note{background:rgba(201,168,76,.1);border:1px solid var(--gold-d);border-radius:10px;padding:10px 14px;margin:18px 0;font-size:13px}
+ .warn{background:rgba(226,96,75,.12);border:1px solid #7a2f24;border-radius:10px;padding:10px 14px;margin:14px 0;font-size:13px}
+ h2{font-size:18px;color:var(--gold);margin:34px 0 12px;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:6px}
+ h3{font-size:15px;color:#fff;margin:20px 0 8px;font-weight:600}
+ p{font-size:14px} ul{font-size:14px;padding-left:20px} li{margin:4px 0}
+ code{background:#0a1428;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12.5px;color:#cfe8ff}
+ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+ th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+ th{background:var(--navy2);color:var(--gold);font-weight:600}
+ .pill{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600}
+ .p-g{background:rgba(122,193,67,.16);color:#a9de78} .p-a{background:rgba(224,162,43,.16);color:#e6c069} .p-r{background:rgba(226,96,75,.16);color:#f0a293}
+ .step{counter-reset:s;list-style:none;padding-left:0} .step li{position:relative;padding:8px 0 8px 40px;border-bottom:1px dashed var(--line)}
+ .step li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:700;text-align:center;line-height:26px;font-size:13px}
+ .toc{background:var(--navy2);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:18px 0;font-size:13.5px}
+ .toc a{color:var(--ivory);text-decoration:none;display:block;padding:2px 0} .toc a:hover{color:var(--gold)}
+ svg{max-width:100%;height:auto;background:var(--navy2);border:1px solid var(--line);border-radius:12px;margin:10px 0}
+ .tag{font-size:11px;font-weight:700;letter-spacing:.5px;padding:1px 7px;border-radius:5px;background:rgba(122,193,67,.16);color:#a9de78;margin-left:6px}
+ footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);font-size:12px;text-align:center;line-height:1.8}
+</style></head><body>
+<div class="wrap">
+ <header>
+  <a class="back" href="index.html">← กลับ Hub</a>
+  <div class="eyebrow" style="margin-top:8px">IR Copilot · Layer 1 · โมดูล M3J</div>
+  <h1>คู่มือใช้งาน — JUMP+ Tracker</h1>
+  <div class="sub">ติดตามแผนสร้างมูลค่า 3 ปี ตามโครงการ JUMP+ ของ SET (Growth · Governance · Green) · ฉบับปรับปรุง 21 มิถุนายน 2569 (ตรงเวอร์ชันปัจจุบัน)</div>
+ </header>
+
+ <div class="note">📌 <b>มีอะไรเปลี่ยนจากฉบับก่อน:</b> (1) <b>เอาฟีด efin อัตโนมัติออก</b> — ค่าตลาด (ราคา/Market Cap) ไม่ใช่เกณฑ์ JUMP+ จึงตัดออกเพื่อกันสับสน · (2) เพิ่ม <b>โซนประวัติผลจริงทุกงวด</b> (ดู/แก้/ลบ) · (3) เพิ่ม <b>อัปโหลดเอกสาร/สไลด์นำเสนอ → Knowledge Base</b></div>
+
+ <div class="toc">
+  <b style="color:var(--gold)">สารบัญ</b>
+  <a href="#what">1. JUMP+ คืออะไร · ทำไม 3 เสา</a>
+  <a href="#screen">2. หน้าจอมีอะไรบ้าง</a>
+  <a href="#elig">3. คุณสมบัติคงสถานะ (CB/CS/SP + CGR)</a>
+  <a href="#obj">4. เป้าหมาย + เป้ารายปี</a>
+  <a href="#actual">5. บันทึกผลจริง + เกณฑ์ป้ายสถานะ</a>
+  <a href="#history">6. ประวัติผลจริง (ดู/แก้/ลบ)</a>
+  <a href="#upload">7. อัปโหลดเอกสาร/สไลด์นำเสนอ</a>
+  <a href="#report">8. ร่างรายงานความคืบหน้า + ปฏิทิน</a>
+  <a href="#store">9. ข้อมูลเก็บที่ไหน</a>
+  <a href="#cite">10. แหล่งอ้างอิง (citation)</a>
+  <a href="#flow">11. ลำดับใช้งานแนะนำ</a>
+ </div>
+
+ <h2 id="what">1. JUMP+ คืออะไร · ทำไม 3 เสา</h2>
+ <p>JUMP+ เป็นโครงการของตลาดหลักทรัพย์ฯ ที่ส่งเสริมให้บริษัทจดทะเบียน <b>สร้างมูลค่า (Value-Up)</b> อย่างเป็นรูปธรรมใน 3 มิติ — โมดูลนี้ช่วยทีม IR <b>วางแผน 3 ปี → ตั้งเป้า → ติดตามผลจริง → รายงานความคืบหน้า</b> และ <b>เฝ้าคุณสมบัติคงสถานะ</b> ของบริษัทในโครงการ</p>
+ <table>
+  <tr><th>เสา (Pillar)</th><th>ความหมาย · ตัวอย่าง KPI</th></tr>
+  <tr><td><b>Growth</b> — เติบโต</td><td>ผลประกอบการ/ธุรกิจโต เช่น รายได้รวม, กำไรสุทธิ, ส่วนแบ่งตลาด</td></tr>
+  <tr><td><b>Governance</b> — ธรรมาภิบาล</td><td>ความโปร่งใส/โครงสร้างกำกับดูแล เช่น สัดส่วนกรรมการอิสระ, ผล CGR</td></tr>
+  <tr><td><b>Green</b> — สิ่งแวดล้อม</td><td>ความยั่งยืน เช่น การลดการปล่อยคาร์บอน, สัดส่วนพลังงานสะอาด</td></tr>
+ </table>
+ <p class="sub">หมายเหตุ: KPI ของแต่ละเป้า <b>บริษัทกำหนดเอง</b> — JUMP+ ไม่ได้บังคับตัวชี้วัดตายตัว โมดูลแค่ช่วยจัดระเบียบตาม 3 เสา</p>
+
+ <h2 id="screen">2. หน้าจอมีอะไรบ้าง</h2>
+ <ul>
+  <li><b>การ์ดคุณสมบัติคงสถานะ</b> (บนสุด) — เครื่องหมาย CB/CS/SP + ผล CGR → แบนเนอร์ "คงคุณสมบัติ / เสี่ยงหลุด"</li>
+  <li><b>สรุป 3 เสา + แถบนับสถานะ</b> — ดีกว่าแผน / ตามแผน / ต่ำกว่าแผน / ยังไม่มีผล</li>
+  <li><b>การ์ดเป้าหมาย</b> (ราย pillar) — เป้ารายปี 2569–2571 · บันทึกผลจริง · ประวัติผลจริง</li>
+  <li><b>อัปโหลดเอกสาร/สไลด์นำเสนอ JUMP+ → Knowledge Base</b></li>
+  <li><b>ร่างรายงานความคืบหน้า (AI)</b> + เพิ่มรอบรายงาน/ทบทวนเข้าปฏิทิน</li>
+ </ul>
+ <div class="warn">⚠️ <b>ไม่มีฟีด efin / dropdown "วัดอัตโนมัติ" อีกแล้ว</b> — ผลจริงทุกค่ากรอกด้วยมือ (ดูเหตุผลในหัวข้อ 5)</div>
+
+ <h2 id="elig">3. คุณสมบัติคงสถานะ JUMP+ <span class="tag">เฝ้าระวัง</span></h2>
+ <p>เกณฑ์คงสถานะที่ระบบเฝ้า: <b>ไม่มีเครื่องหมาย CB / CS / SP</b> และ <b>CGR ≥ 3 ดาว</b> — ต้องจริง <b>ทั้งคู่</b></p>
+ <table>
+  <tr><th>กรอกอะไร</th><th>ความหมาย / เงื่อนไข</th></tr>
+  <tr><td>วันที่ข้อมูล</td><td>วันที่ของสถานะนี้ (ดีฟอลต์ = วันนี้) · เก็บได้หลายวัน ระบบโชว์ล่าสุด</td></tr>
+  <tr><td>ผล CGR (IOD)</td><td>0–5 ดาว · <b>3 ดาว = ผ่านขั้นต่ำ</b> · "ยังไม่ระบุ" = ถือว่ายังไม่ผ่าน</td></tr>
+  <tr><td>เครื่องหมาย</td><td>ติ๊ก CB/CS/SP ถ้ามี · <b>มีอันใดอันหนึ่ง = หลุดทันที</b></td></tr>
+  <tr><td>อ้างอิง/หมายเหตุ</td><td>ประกาศ SET / รายงาน IOD ที่ใช้อ้าง</td></tr>
+ </table>
+ <p><b>ความหมายเครื่องหมาย:</b> <code>CB</code> Caution Business (ปัญหาด้านธุรกิจ) · <code>CS</code> Caution Financial Statement (งบมีข้อสังเกตจากผู้สอบบัญชี) · <code>SP</code> Suspension (พักการซื้อขาย)</p>
+ <p><b>ระดับ CGR (IOD):</b> 5 ดาว = Excellent (≥90%) · 4 = Very Good (80–89%) · <b>3 = Good (70–79%)</b> · 2/1/ยังไม่ประเมิน = ไม่ผ่าน</p>
+
+ <svg viewBox="0 0 860 470" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="แผนภาพเกณฑ์ป้ายสถานะและประตูคงคุณสมบัติ">
+  <text x="30" y="34" fill="#C9A84C" font-family="Sarabun,sans-serif" font-size="17" font-weight="700">1) ป้ายสถานะผลจริง — เทียบ "เป้าทั้งปี"</text>
+  <rect x="40" y="52" width="330" height="40" rx="7" fill="rgba(226,96,75,.22)" stroke="#7a2f24"/>
+  <rect x="370" y="52" width="170" height="40" rx="7" fill="rgba(224,162,43,.22)" stroke="#7a5a14"/>
+  <rect x="540" y="52" width="170" height="40" rx="7" fill="rgba(122,193,67,.22)" stroke="#3e6b1c"/>
+  <text x="205" y="77" fill="#f0a293" font-family="Sarabun,sans-serif" font-size="14" font-weight="600" text-anchor="middle">ต่ำกว่าแผน</text>
+  <text x="455" y="77" fill="#e6c069" font-family="Sarabun,sans-serif" font-size="14" font-weight="600" text-anchor="middle">ตามแผน</text>
+  <text x="625" y="77" fill="#a9de78" font-family="Sarabun,sans-serif" font-size="14" font-weight="600" text-anchor="middle">ดีกว่าแผน</text>
+  <line x1="370" y1="48" x2="370" y2="104" stroke="#9AA3B5" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="540" y1="48" x2="540" y2="104" stroke="#9AA3B5" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="370" y="120" fill="#9AA3B5" font-family="Sarabun,sans-serif" font-size="12" text-anchor="middle">90% ของเป้า</text>
+  <text x="540" y="120" fill="#9AA3B5" font-family="Sarabun,sans-serif" font-size="12" text-anchor="middle">100% = เป้า</text>
+  <text x="40" y="150" fill="#9AA3B5" font-family="Sarabun,sans-serif" font-size="12.5">ผลจริง ≥ เป้า → ดีกว่าแผน · ≥ 90% ของเป้า → ตามแผน · ต่ำกว่านั้น → ต่ำกว่าแผน (KPI ยิ่งสูงยิ่งดี)</text>
+  <text x="40" y="172" fill="#f0a293" font-family="Sarabun,sans-serif" font-size="12.5">⚠ เทียบกับ "เป้าทั้งปี" ตรง ๆ — งวด H1 ควรกรอกค่าสะสม/คาดทั้งปี ไม่งั้นจะขึ้นต่ำกว่าแผนตามธรรมชาติ</text>
+
+  <text x="30" y="222" fill="#C9A84C" font-family="Sarabun,sans-serif" font-size="17" font-weight="700">2) ประตูคงคุณสมบัติ JUMP+ — ต้องจริงทั้งคู่ (AND)</text>
+  <rect x="40" y="244" width="300" height="44" rx="9" fill="#14233F" stroke="#2A3A5C"/>
+  <text x="190" y="271" fill="#F2EDE4" font-family="Sarabun,sans-serif" font-size="14" font-weight="600" text-anchor="middle">ไม่มีเครื่องหมาย CB / CS / SP</text>
+  <rect x="40" y="298" width="300" height="44" rx="9" fill="#14233F" stroke="#2A3A5C"/>
+  <text x="190" y="325" fill="#F2EDE4" font-family="Sarabun,sans-serif" font-size="14" font-weight="600" text-anchor="middle">CGR ≥ 3 ดาว (Good ขึ้นไป)</text>
+  <text x="360" y="298" fill="#9AA3B5" font-family="Sarabun,sans-serif" font-size="13" font-weight="700">และ</text>
+  <path d="M345,266 C400,266 410,250 470,250" fill="none" stroke="#9AA3B5" stroke-width="1.5"/>
+  <path d="M345,320 C400,320 410,336 470,336" fill="none" stroke="#9AA3B5" stroke-width="1.5"/>
+  <rect x="475" y="244" width="345" height="44" rx="9" fill="rgba(122,193,67,.18)" stroke="#3e6b1c"/>
+  <text x="647" y="271" fill="#a9de78" font-family="Sarabun,sans-serif" font-size="14" font-weight="700" text-anchor="middle">✓ คงคุณสมบัติ JUMP+</text>
+  <rect x="475" y="298" width="345" height="44" rx="9" fill="rgba(226,96,75,.18)" stroke="#7a2f24"/>
+  <text x="647" y="325" fill="#f0a293" font-family="Sarabun,sans-serif" font-size="14" font-weight="700" text-anchor="middle">⚠ เสี่ยง / หลุดคุณสมบัติ</text>
+  <text x="40" y="378" fill="#9AA3B5" font-family="Sarabun,sans-serif" font-size="12.5">บน = จริงทั้งสองข้อ · ล่าง = ข้อใดข้อหนึ่งไม่จริง (รวม "ยังไม่ระบุ CGR")</text>
+  <text x="40" y="416" fill="#9AA3B5" font-family="Sarabun,sans-serif" font-size="12">หมายเหตุ: เกณฑ์เครื่องหมายอ้างประกาศ SET · CGR อ้าง IOD · ขีด 3 ดาว เป็นเกณฑ์ที่ตั้งไว้ในระบบ (ดูหัวข้อ 10)</text>
+ </svg>
+
+ <h2 id="obj">4. เป้าหมาย + เป้ารายปี</h2>
+ <table>
+  <tr><th>ช่อง</th><th>ใส่อะไร</th><th>บังคับ</th><th>เหตุผล/เงื่อนไข</th></tr>
+  <tr><td>เสา</td><td>Growth / Governance / Green</td><td>✔</td><td>ต้องครบ 3 มิติตามโครงการ</td></tr>
+  <tr><td>ชื่อเป้าหมาย</td><td>เช่น "รายได้รวม"</td><td>✔</td><td>แกนของ 1 KPI</td></tr>
+  <tr><td>หน่วย</td><td>ล้านบาท / % / tCO₂e</td><td>—</td><td>ป้ายกำกับ ไม่กระทบการคำนวณ</td></tr>
+  <tr><td>ค่าฐาน</td><td>ค่าปีก่อนเริ่มแผน</td><td>—</td><td><b>อ้างอิงเฉย ๆ</b> — ไม่ถูกใช้คิดป้ายสถานะ</td></tr>
+  <tr><td>เป้ารายปี</td><td>เป้าปี 2569 / 2570 / 2571</td><td>—</td><td>ตั้งแยกแต่ละปี · เว้นว่างได้ · ปีจอเป็น พ.ศ. ระบบจับคู่งวดผลจริงให้อัตโนมัติ</td></tr>
+ </table>
+
+ <h2 id="actual">5. บันทึกผลจริง + เกณฑ์ป้ายสถานะ</h2>
+ <p>กรอก <b>งวด</b> (รูปแบบ <code>2569-H1</code> หรือ <code>2569-H2</code>) → <b>ผลจริง</b> → <b>หมายเหตุ/หลักฐาน</b> → กด "บันทึกผล" · ระบบ <b>คำนวณป้ายสถานะอัตโนมัติ</b> = ผลจริง ÷ เป้าของปีงวดนั้น (ตามแถบในแผนภาพ)</p>
+ <p><span class="pill p-g">ดีกว่าแผน</span> ≥ 100% &nbsp; <span class="pill p-a">ตามแผน</span> 90–&lt;100% &nbsp; <span class="pill p-r">ต่ำกว่าแผน</span> &lt; 90%</p>
+ <div class="warn">⚠️ <b>ข้อควรระวังสำคัญ:</b> ระบบเทียบกับ "เป้าทั้งปี" ตรง ๆ — งวด H1 (ครึ่งปี) จะดูต่ำกว่าแผนเป็นธรรมชาติ · แนะนำให้กรอกผลจริง H1 เป็น <b>ค่าสะสม/คาดการณ์ทั้งปี</b> หรือดูเป็นเทรนด์ ไม่ตัดสินจากตัวเลขดิบ · ปัจจุบันรองรับ KPI แบบ "ยิ่งสูงยิ่งดี" (v1)</div>
+
+ <h2 id="history">6. ประวัติผลจริง — ดู/แก้/ลบ <span class="tag">ใหม่</span></h2>
+ <p>ใต้แต่ละเป้าหมายมีปุ่ม <b>"ประวัติผลจริง (N งวด) ▾"</b> กดกางเพื่อดูทุกงวดย้อนหลัง (H1/H2 ทุกปี) เรียงใหม่→เก่า แต่ละแถวเห็น: งวด · ค่า+หน่วย · ป้ายสถานะ · หมายเหตุ</p>
+ <ul>
+  <li><b>แก้ไข</b> (ไอคอนดินสอ) → แก้ค่า/หมายเหตุของงวดนั้นในที่เดียว แล้วบันทึก</li>
+  <li><b>ลบ</b> (ไอคอนถังขยะ) → ลบผลของงวดนั้น (ทุกการลบถูกบันทึก audit)</li>
+ </ul>
+ <p class="sub">เดิมหน้าโชว์แค่ "งวดล่าสุด" — ตอนนี้ดูครบทุกงวดเทียบกันได้แล้ว</p>
+
+ <h2 id="upload">7. อัปโหลดเอกสาร/สไลด์นำเสนอ → Knowledge Base <span class="tag">ใหม่</span></h2>
+ <p>การ์ด <b>"เอกสาร/สไลด์นำเสนอ JUMP+ → Knowledge Base"</b> — อัปเอกสารสาธารณะของแผนสร้างมูลค่า (สไลด์นำเสนอ/เอกสารแนบ) เข้าคลังความรู้ ใช้กลไกเดียวกับปุ่มอัปสไลด์ของ Earnings Call</p>
+ <ul>
+  <li>รองรับ <b>PDF / DOCX / XLSX / TXT ≤ 50MB</b> · เฉพาะ Admin/Editor</li>
+  <li>เข้า KB ชื่อ "เอกสารนำเสนอ JUMP+ — &lt;ไฟล์&gt;" → ใช้ <b>อ้างอิง (citation) / ถาม RAG / เป็นวัตถุดิบร่างรายงาน</b> ต่อได้</li>
+  <li>มี <b>วิดีโอ</b>งานนำเสนอ → ใช้หน้า <b>Earnings Call</b> (ถอดเทป → KB)</li>
+ </ul>
+
+ <h2 id="report">8. ร่างรายงานความคืบหน้า + ปฏิทิน</h2>
+ <ul>
+  <li><b>ร่างรายงานความคืบหน้า (AI)</b> — ดึงเป้า/ผลจริงที่บันทึกมาเขียนรายงานครึ่งปี → บันทึกเป็นร่างใน "เอกสาร & ประวัติ"</li>
+  <li>ต้องผ่าน <b>Disclosure Check + อนุมัติ</b> ก่อนเผยแพร่เสมอ — <b>ระบบไม่ยื่น SET อัตโนมัติ</b></li>
+  <li>ปุ่ม <b>"เพิ่มรอบรายงานเข้าปฏิทิน"</b> (H1/H2 ตลอด 3 ปี) และ <b>"เพิ่มรอบทบทวนคุณสมบัติ"</b> (รายปี) → เตือนล่วงหน้าใน Compliance Calendar</li>
+ </ul>
+
+ <h2 id="store">9. ข้อมูลเก็บที่ไหน</h2>
+ <p>ทุกอย่างเก็บใน Supabase (Postgres) แยกตามบริษัทด้วย RLS เด็ดขาด:</p>
+ <ul>
+  <li><code>jumpplus_plan / objective / target</code> — แผน เป้าหมาย เป้ารายปี</li>
+  <li><code>jumpplus_actual</code> — ผลจริงทุกงวด (1 แถว/เป้า×งวด) → แสดงในโซนประวัติ</li>
+  <li><code>jumpplus_eligibility</code> — สถานะคุณสมบัติ (signs + CGR) รายวันที่</li>
+  <li>เอกสารที่อัป → ตาราง <code>documents</code>/<code>doc_chunks</code> (KB)</li>
+  <li><code>audit_log</code> — บันทึกทุกการสร้าง/บันทึก/ลบ (ใคร/เมื่อไร) แบบ append-only</li>
+ </ul>
+
+ <h2 id="cite">10. แหล่งอ้างอิง (citation)</h2>
+ <p><b>อ้างกฎ/หน่วยงานได้จริง:</b></p>
+ <ul>
+  <li>เครื่องหมาย CB/CS/SP — Reg-KB หมวด Trading Rules &amp; Surveillance · ประกาศ SET (trading-signs / c-sign-posting)</li>
+  <li>CGR + ระดับดาว — Reg-KB หมวด Corporate Governance · IOD (CGR Survey) · CG Code 2017 (ก.ล.ต.)</li>
+  <li>การมีแผน Value-Up (CVUP) — Reg-KB หมวด ESG/Sustainability · SET ThaiESG</li>
+ </ul>
+ <p><b>เป็นกติกาของระบบ (ไม่ใช่ข้อบังคับหน่วยงาน):</b> เกณฑ์ป้ายสถานะ 90%/100% · ขีด CGR ≥ 3 ดาว (หมายเหตุ: Thai ESG Securities ใช้ 5 ดาว — เกณฑ์ต่างกันตามโครงการ)</p>
+ <div class="warn">⚠️ <b>ยังต้องยืนยัน:</b> ประกาศโครงการ JUMP+ ฉบับเต็มของ SET ยังไม่อยู่ใน Reg-KB — เกณฑ์คงคุณสมบัติ (CB/CS/SP + CGR≥3) ปัจจุบันอ้างจากสเปคที่ตกลงไว้ ควร reconcile กับประกาศ SET ฉบับจริงเมื่อได้มา</div>
+
+ <h2 id="flow">11. ลำดับใช้งานแนะนำ</h2>
+ <ol class="step">
+  <li>เริ่มแผน → เพิ่มเป้าหมายให้ครบ 3 เสา (เสาละ ≥1 เป้า)</li>
+  <li>ใส่ค่าฐาน + เป้ารายปี 2569–2571</li>
+  <li>บันทึกผลจริงตามงวด (กรอกมือ) → ดูป้ายสถานะ · ดูย้อนหลังที่ "ประวัติผลจริง"</li>
+  <li>บันทึกคุณสมบัติ (เครื่องหมาย + CGR) → ดูแบนเนอร์คงสถานะ/เสี่ยงหลุด</li>
+  <li>อัปเอกสาร/สไลด์นำเสนอเข้า KB (ถ้ามี)</li>
+  <li>เพิ่มรอบรายงาน/ทบทวนเข้าปฏิทิน เพื่อให้เตือนล่วงหน้า</li>
+  <li>ถึงงวด → ร่างรายงานความคืบหน้า (AI) → ตรวจ Compliance → อนุมัติ → เผยแพร่</li>
+ </ol>
+
+ <footer>IR Copilot by iR PLUS · efin — คู่มือใช้งาน JUMP+ Tracker (M3J)<br>เนื้อหาอิงพฤติกรรมระบบจริง ณ 21 มิ.ย. 2569 · เพื่อการใช้งานภายใน มิใช่คำแนะนำการลงทุน</footer>
+</div></body></html>

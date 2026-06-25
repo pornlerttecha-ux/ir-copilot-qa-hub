@@ -1,0 +1,52 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IR Copilot — Internal Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+ :root{--navy:#0D1B35;--navy2:#14233F;--ivory:#F2EDE4;--gold:#C9A84C;--gold-d:#967A32;--mut:#9AA3B5;--line:#2A3A5C;--green:#7AC143}
+ *{box-sizing:border-box} body{margin:0;background:var(--navy);color:var(--ivory);font-family:'Sarabun',Tahoma,sans-serif;line-height:1.6}
+ .wrap{max-width:1040px;margin:0 auto;padding:30px 18px 70px}
+ header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:8px}
+ .eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:600}
+ h1{font-family:Georgia,serif;font-size:30px;margin:6px 0 6px;color:#fff}
+ .sub{color:var(--mut);font-size:14px}
+ .note{background:rgba(201,168,76,.1);border:1px solid var(--gold-d);color:var(--ivory);border-radius:10px;padding:10px 14px;margin:18px 0;font-size:13px}
+ h2{font-size:16px;color:var(--gold);margin:30px 0 12px;font-weight:600;letter-spacing:.5px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+ .card{display:block;text-decoration:none;background:var(--navy2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ivory);transition:.15s}
+ .card:hover{border-color:var(--gold);transform:translateY(-2px)}
+ .card .tk{font-weight:800;color:var(--gold);font-size:17px;letter-spacing:.5px}
+ .card .nm{font-size:13.5px;margin:2px 0 10px} .card .go{font-size:12px;color:var(--mut)}
+ .big{grid-column:span 2} @media(max-width:560px){.big{grid-column:span 1} .grid{grid-template-columns:1fr}}
+ .big .tk{font-size:16px} .big .desc{font-size:13px;color:var(--mut);margin-top:6px}
+ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);font-size:12px;text-align:center;line-height:1.8}
+</style></head><body>
+<div class="wrap">
+ <header>
+  <div class="eyebrow">IR Copilot · Internal</div>
+  <h1>IR Copilot — ศูนย์รวมเอกสารภายใน</h1>
+  <div class="sub">รายงาน Onboard · บัญชีทดสอบ · ผลทดสอบ QA รายบริษัท · สร้าง 17 มิถุนายน 2569</div>
+ </header>
+ <div class="note">⚠️ <b>เอกสารการทำงานภายในทีม IR Copilot</b> — ผลทดสอบ &amp; รายงาน QA · โปรดใช้ภายในทีม · เนื้อหาเพื่อการดำเนินงานภายใน มิใช่คำแนะนำการลงทุน</div>
+
+ <h2>ภาพรวมโครงการ</h2>
+ <div class="grid">
+  <a class="card big" href="onboarding-report.html"><div class="tk">📥 รายงานการ Onboard</div><div class="desc">11 บริษัท · เอกสาร 56-1 / MD&A / งบการเงิน + ลิงก์ต้นทางรายเอกสาร</div><div class="go">เปิด →</div></a>
+ </div>
+
+ <h2>คู่มือใช้งานฟีเจอร์</h2>
+ <div class="grid">
+  <a class="card big" href="jump-plus-guide.html"><div class="tk">📈 JUMP+ Tracker — คู่มือใช้งาน</div><div class="desc">แผนสร้างมูลค่า 3 ปี · เป้า/ผลจริง + ประวัติทุกงวด · คุณสมบัติคงสถานะ (CB/CS/SP + CGR) · อัปเอกสารนำเสนอ → KB (ฉบับ 21 มิ.ย. 69)</div><div class="go">เปิดคู่มือ →</div></a>
+ </div>
+
+ <h2>เครื่องมือทดสอบ (QA)</h2>
+ <div class="grid">
+  <a class="card big" href="qa-chatbot-checklist.html"><div class="tk">✅ Checklist ทดสอบ Investor Chatbot</div><div class="desc">11 บริษัท · ติ๊กผลได้จริง (บันทึกอัตโนมัติ) + ลิงก์เปิดบอท · ครอบ ความแม่นยำ/คำพ้อง/ตาราง/ถามต่อ/compliance + ground truth · สรุปผลคัดลอกส่ง Owner</div><div class="go">เปิด checklist →</div></a>
+  <a class="card big" href="chatbot-live-results.html"><div class="tk">📊 ผลทดสอบสด (Tester)</div><div class="desc">ยิงคำถามจริงครบ 11 บริษัทบน prod · Compliance 11/11 · ความแม่นยำ 11/11 · ไทยสะอาด 11/11 (แก้ TTW แล้ว) · พบ greeting/ชิป ยังไม่ตั้งค่า (25 มิ.ย. 69)</div><div class="go">เปิดผลทดสอบ →</div></a>
+ </div>
+
+ <h2>รายงานผลทดสอบ QA (รายบริษัท · 10 ฉบับ)</h2>
+ <div class="grid"><a class="card rep" href="reports/test-report-aura.html"><div class="tk">AURA</div><div class="nm">ออโรร่า ดีไซน์</div><div class="go">เปิดรายงาน QA →</div></a><a class="card rep" href="reports/test-report-teka.html"><div class="tk">TEKA</div><div class="nm">ฑีฆาก่อสร้าง</div><div class="go">เปิดรายงาน QA →</div></a><a class="card rep" href="reports/test-report-nl.html"><div class="tk">NL</div><div class="nm">เอ็นแอล ดีเวลลอปเมนต์</div><div class="go">เปิดรายงาน QA →</div></a><a class="card rep" href="reports/test-report-plus.html"><div class="tk">PLUS</div><div class="nm">โรแยล พลัส</div><div class="go">เปิดรายงาน QA →</div></a><a class="card rep" href="reports/test-report-smpc.html"><div class="tk">SMPC</div><div class="nm">สหมิตรถังแก๊ส</div><div class="go">เปิดรายงาน QA →</div></a><a class="card rep" href="reports/test-report-tpbi.html"><div class="tk">TPBI</div><div class="nm">ทีพีบีไอ (TPBI Group)</div><div class="go">เปิดรายงาน QA →</div></a><a class="card rep" href="reports/test-report-chic.html"><div class="tk">CHIC</div><div class="nm">ชิค รีพับบลิค</div><div class="go">เปิดรายงาน QA →</div></a><a class="card rep" href="reports/test-report-scl.html"><div class="tk">SCL</div><div class="nm">เอส.ซี.แอล.มอเตอร์ พาร์ท</div><div class="go">เปิดรายงาน QA →</div></a><a class="card rep" href="reports/test-report-ea.html"><div class="tk">EA</div><div class="nm">พลังงานบริสุทธิ์ (Energy Absolute)</div><div class="go">เปิดรายงาน QA →</div></a><a class="card rep" href="reports/test-report-ttw.html"><div class="tk">TTW</div><div class="nm">ทีทีดับบลิว</div><div class="go">เปิดรายงาน QA →</div></a></div>
+
+ <footer>IR Copilot by iR PLUS · efin — Internal Hub · สร้างโดย Claude Code<br>ทุกลิงก์เป็น relative path · ฟอนต์ Sarabun ผ่าน Google Fonts</footer>
+</div></body></html>
